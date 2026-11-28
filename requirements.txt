@@ -1,6 +1,7 @@
-requests
+﻿requests
 pandas
 google-cloud-bigquery
 google-auth
 python-dotenv
-pyarrowpytest
+pyarrow
+pytest
