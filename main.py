@@ -1,109 +1,111 @@
 """
-Punto de entrada del proceso ETL.
+Punto de entrada y orquestacion del proceso ETL.
 """
 
+import sys
+from typing import Any, Callable
+
 from src.config_loader import ConfigLoader
+from src.exceptions import ETLException
 from src.extract import Extractor
-from src.transform import Transformer
 from src.load import Loader
 from src.logger import setup_logger
+from src.transform import Transformer
 
 
 logger = setup_logger(__name__)
 
 
-def main():
+def run_pipeline(
+    config_loader_factory: Callable[[], ConfigLoader] = ConfigLoader,
+    extractor_factory: Callable[..., Extractor] = Extractor,
+    transformer_factory: Callable[..., Transformer] = Transformer,
+    loader_factory: Callable[..., Loader] = Loader,
+) -> dict[str, Any]:
     """
-    Ejecuta el flujo completo del ETL.
+    Ejecuta el flujo completo y retorna un resumen de la ejecucion.
     """
 
-    logger.info(
-        "========================================"
+    logger.info("========================================")
+    logger.info("Inicio del proceso ETL")
+    logger.info("========================================")
+
+    config_loader = config_loader_factory()
+    settings = config_loader.load_settings()
+
+    storage_settings = settings["storage"]
+    data_model_settings = settings["data_model"]
+
+    transformer = transformer_factory(
+        config_loader=config_loader
     )
 
-    logger.info(
-        "Inicio del proceso ETL"
-    )
-
-    logger.info(
-        "========================================"
-    )
-
-    config_loader = ConfigLoader()
-
-    settings = (
-        config_loader.load_settings()
-    )
-
-    storage_settings = (
-        settings["storage"]
-    )
-
-    extractor = Extractor()
-
-    transformer = Transformer()
-
-    loader = Loader(
+    loader = loader_factory(
         project_id=storage_settings["project_id"],
         dataset_id=storage_settings["dataset_id"],
         table_id=storage_settings["table_id"],
-        load_strategy=storage_settings["load_strategy"]
+        load_strategy=data_model_settings["load_strategy"],
     )
 
-    extracted_products = extractor.extract()
+    with extractor_factory(
+        config_loader=config_loader
+    ) as extractor:
+        extracted_data = extractor.extract()
 
-    total_loaded_records = 0
+    dataframe = transformer.transform(
+        extracted_data
+    )
 
-    for product in extracted_products:
+    loaded_records = loader.load(
+        dataframe
+    )
 
-        product_id = (
-            product["product_id"]
-        )
-
-        product_name = (
-            product["product_name"]
-        )
-
-        raw_data = (
-            product["data"]
-        )
-
-        logger.info(
-            f"Iniciando procesamiento de "
-            f"{product_name}"
-        )
-
-        dataframe = transformer.transform(
-            raw_data=raw_data,
-            product_id=product_id,
-            product_name=product_name
-        )
-
-        loader.load(dataframe)
-
-        total_loaded_records += len(
-            dataframe
-        )
-
-        logger.info(
-            f"Procesamiento finalizado para "
-            f"{product_name}"
-        )
+    summary = {
+        "job_run_id": transformer.job_run_id,
+        "extracted_items": len(
+            extracted_data.get("items", {})
+        ),
+        "transformed_records": len(dataframe),
+        "loaded_records": loaded_records,
+    }
 
     logger.info(
-        "========================================"
+        "Proceso ETL completado. "
+        f"Job run ID: {summary['job_run_id']}. "
+        f"Publicaciones extraidas: "
+        f"{summary['extracted_items']}. "
+        f"Registros transformados: "
+        f"{summary['transformed_records']}. "
+        f"Registros cargados: "
+        f"{summary['loaded_records']}."
     )
+    logger.info("========================================")
 
-    logger.info(
-        f"Proceso ETL completado. "
-        f"Total de registros procesados: "
-        f"{total_loaded_records}"
-    )
+    return summary
 
-    logger.info(
-        "========================================"
-    )
+
+def main() -> int:
+    """
+    Ejecuta el pipeline y retorna un codigo de salida del proceso.
+    """
+
+    try:
+        run_pipeline()
+        return 0
+
+    except ETLException as error:
+        logger.error(
+            "El proceso ETL finalizo con un error controlado: "
+            f"{error}"
+        )
+        return 1
+
+    except Exception:
+        logger.exception(
+            "El proceso ETL finalizo con un error inesperado."
+        )
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
