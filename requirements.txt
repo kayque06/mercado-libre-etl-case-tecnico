@@ -3,4 +3,4 @@ pandas
 google-cloud-bigquery
 google-auth
 python-dotenv
-pyarrow
+pyarrowpytest
