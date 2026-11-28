@@ -122,7 +122,9 @@ class ConfigLoader:
                 f"debe ser un número entero positivo."
             )
 
-    def load_settings(self) -> dict[str, Any]:
+    def load_settings(
+        self
+    ) -> dict[str, Any]:
         """
         Carga y valida las configuraciones generales del ETL.
         """
@@ -137,7 +139,9 @@ class ConfigLoader:
 
         return settings
 
-    def load_products(self) -> dict[str, Any]:
+    def load_products(
+        self
+    ) -> dict[str, Any]:
         """
         Carga y valida la lista de productos monitoreados.
         """
@@ -152,7 +156,9 @@ class ConfigLoader:
 
         return products_config
 
-    def load_endpoints(self) -> dict[str, Any]:
+    def load_endpoints(
+        self
+    ) -> dict[str, Any]:
         """
         Carga y valida la configuración de endpoints.
         """
@@ -236,7 +242,9 @@ class ConfigLoader:
             context="settings.json",
         )
 
-        api_settings = settings["api"]
+        api_settings = (
+            settings["api"]
+        )
 
         extraction_settings = (
             settings["extraction"]
@@ -284,7 +292,9 @@ class ConfigLoader:
             context="settings.api",
         )
 
-        site_id = api_settings["site_id"]
+        site_id = (
+            api_settings["site_id"]
+        )
 
         if site_id not in ALLOWED_SITE_IDS:
             raise ConfigurationError(
@@ -428,7 +438,9 @@ class ConfigLoader:
             "dataset_id",
             "table_id",
         }:
-            value = storage_settings[field_name]
+            value = (
+                storage_settings[field_name]
+            )
 
             if (
                 not isinstance(value, str)
@@ -454,7 +466,9 @@ class ConfigLoader:
             context="products.json",
         )
 
-        products = products_config["products"]
+        products = (
+            products_config["products"]
+        )
 
         if (
             not isinstance(products, list)
@@ -484,19 +498,33 @@ class ConfigLoader:
                 data=product,
                 required_keys={
                     "product_id",
-                    "product_name",
+                    "product_line",
+                    "product_variant",
+                    "search_query",
                     "enabled",
                 },
                 context=context,
             )
 
-            product_id = product["product_id"]
-
-            product_name = (
-                product["product_name"]
+            product_id = (
+                product["product_id"]
             )
 
-            enabled = product["enabled"]
+            product_line = (
+                product["product_line"]
+            )
+
+            product_variant = (
+                product["product_variant"]
+            )
+
+            search_query = (
+                product["search_query"]
+            )
+
+            enabled = (
+                product["enabled"]
+            )
 
             if (
                 not isinstance(product_id, str)
@@ -507,22 +535,47 @@ class ConfigLoader:
                     f"no puede estar vacío."
                 )
 
-            if product_id in product_ids:
+            normalized_product_id = (
+                product_id.strip()
+            )
+
+            if normalized_product_id in product_ids:
                 raise ConfigurationError(
-                    f"El product_id {product_id} "
+                    f"El product_id "
+                    f"{normalized_product_id} "
                     f"está duplicado."
                 )
 
-            product_ids.add(product_id)
+            product_ids.add(
+                normalized_product_id
+            )
 
-            if (
-                not isinstance(product_name, str)
-                or not product_name.strip()
+            text_fields = {
+                "product_line": (
+                    product_line
+                ),
+                "product_variant": (
+                    product_variant
+                ),
+                "search_query": (
+                    search_query
+                ),
+            }
+
+            for field_name, field_value in (
+                text_fields.items()
             ):
-                raise ConfigurationError(
-                    f"{context}.product_name "
-                    f"no puede estar vacío."
-                )
+                if (
+                    not isinstance(
+                        field_value,
+                        str
+                    )
+                    or not field_value.strip()
+                ):
+                    raise ConfigurationError(
+                        f"{context}.{field_name} "
+                        f"no puede estar vacío."
+                    )
 
             if not isinstance(enabled, bool):
                 raise ConfigurationError(

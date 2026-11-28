@@ -1,24 +1,32 @@
 {
     "products": [
         {
-            "product_id": "SGS25",
-            "product_name": "Samsung Galaxy S25",
-            "enabled": true
-        },
-        {
             "product_id": "SGS24",
-            "product_name": "Samsung Galaxy S24",
+            "product_line": "Samsung Galaxy S24",
+            "product_variant": "Samsung Galaxy S24",
+            "search_query": "Samsung Galaxy S24",
             "enabled": true
         },
         {
-            "product_id": "SGS23",
-            "product_name": "Samsung Galaxy S23",
+            "product_id": "SGS24PLUS",
+            "product_line": "Samsung Galaxy S24",
+            "product_variant": "Samsung Galaxy S24+",
+            "search_query": "Samsung Galaxy S24 Plus",
             "enabled": true
         },
         {
-            "product_id": "SGS22",
-            "product_name": "Samsung Galaxy S22",
-            "enabled": false
+            "product_id": "SGS24ULTRA",
+            "product_line": "Samsung Galaxy S24",
+            "product_variant": "Samsung Galaxy S24 Ultra",
+            "search_query": "Samsung Galaxy S24 Ultra",
+            "enabled": true
+        },
+        {
+            "product_id": "SGS25",
+            "product_line": "Samsung Galaxy S25",
+            "product_variant": "Samsung Galaxy S25",
+            "search_query": "Samsung Galaxy S25",
+            "enabled": true
         }
     ]
 }

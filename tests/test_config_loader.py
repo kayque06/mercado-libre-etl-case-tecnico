@@ -28,7 +28,9 @@ def temporary_config_path(
     Crea un directorio temporal para archivos de configuración.
     """
 
-    config_path = tmp_path / "config"
+    config_path = (
+        tmp_path / "config"
+    )
 
     config_path.mkdir()
 
@@ -64,7 +66,10 @@ def test_load_settings_returns_valid_configuration(
         config_loader.load_settings()
     )
 
-    assert settings["api"]["site_id"] == "MLA"
+    assert (
+        settings["api"]["site_id"]
+        == "MLA"
+    )
 
     assert (
         settings["extraction"]
@@ -108,10 +113,27 @@ def test_get_enabled_products_returns_only_enabled(
         for product in enabled_products
     }
 
-    assert "SGS25" in product_ids
-    assert "SGS24" in product_ids
-    assert "SGS23" in product_ids
-    assert "SGS22" not in product_ids
+    assert product_ids == {
+        "SGS24",
+        "SGS24PLUS",
+        "SGS24ULTRA",
+        "SGS25",
+    }
+
+    assert all(
+        product["product_line"]
+        for product in enabled_products
+    )
+
+    assert all(
+        product["product_variant"]
+        for product in enabled_products
+    )
+
+    assert all(
+        product["search_query"]
+        for product in enabled_products
+    )
 
 
 def test_get_endpoint_returns_configured_value(
@@ -189,7 +211,9 @@ def test_invalid_json_raises_error(
 
     with pytest.raises(
         ConfigurationError,
-        match="no contiene un JSON válido"
+        match=(
+            "no contiene un JSON válido"
+        )
     ):
         config_loader.load_settings()
 
@@ -226,9 +250,15 @@ def test_invalid_site_id_raises_error(
         },
         "storage": {
             "provider": "bigquery",
-            "project_id": "mercado-libre-etl",
-            "dataset_id": "mercado_libre_etl",
-            "table_id": "publicaciones"
+            "project_id": (
+                "mercado-libre-etl"
+            ),
+            "dataset_id": (
+                "mercado_libre_etl"
+            ),
+            "table_id": (
+                "publicaciones"
+            )
         }
     }
 
@@ -261,14 +291,26 @@ def test_duplicated_product_id_raises_error(
         "products": [
             {
                 "product_id": "SGS24",
-                "product_name": (
+                "product_line": (
+                    "Samsung Galaxy S24"
+                ),
+                "product_variant": (
+                    "Samsung Galaxy S24"
+                ),
+                "search_query": (
                     "Samsung Galaxy S24"
                 ),
                 "enabled": True
             },
             {
                 "product_id": "SGS24",
-                "product_name": (
+                "product_line": (
+                    "Samsung Galaxy S24"
+                ),
+                "product_variant": (
+                    "Samsung Galaxy S24 Ultra"
+                ),
+                "search_query": (
                     "Samsung Galaxy S24 Ultra"
                 ),
                 "enabled": True
@@ -305,7 +347,13 @@ def test_configuration_without_enabled_products_raises_error(
         "products": [
             {
                 "product_id": "SGS22",
-                "product_name": (
+                "product_line": (
+                    "Samsung Galaxy S22"
+                ),
+                "product_variant": (
+                    "Samsung Galaxy S22"
+                ),
+                "search_query": (
                     "Samsung Galaxy S22"
                 ),
                 "enabled": False
@@ -325,6 +373,123 @@ def test_configuration_without_enabled_products_raises_error(
 
     with pytest.raises(
         ConfigurationError,
-        match="No existen productos habilitados"
+        match=(
+            "No existen productos habilitados"
+        )
     ):
         config_loader.get_enabled_products()
+
+
+@pytest.mark.parametrize(
+    "missing_field",
+    [
+        "product_line",
+        "product_variant",
+        "search_query",
+    ]
+)
+def test_missing_product_field_raises_error(
+    config_loader: ConfigLoader,
+    temporary_config_path: Path,
+    missing_field: str
+) -> None:
+    """
+    Verifica que los campos analíticos y de búsqueda
+    sean obligatorios.
+    """
+
+    product = {
+        "product_id": "SGS24",
+        "product_line": (
+            "Samsung Galaxy S24"
+        ),
+        "product_variant": (
+            "Samsung Galaxy S24 Ultra"
+        ),
+        "search_query": (
+            "Samsung Galaxy S24 Ultra"
+        ),
+        "enabled": True
+    }
+
+    product.pop(
+        missing_field
+    )
+
+    products_config = {
+        "products": [
+            product
+        ]
+    }
+
+    write_json_file(
+        temporary_config_path
+        / "products.json",
+        products_config
+    )
+
+    config_loader.config_path = (
+        temporary_config_path
+    )
+
+    with pytest.raises(
+        ConfigurationError,
+        match=missing_field
+    ):
+        config_loader.load_products()
+
+
+@pytest.mark.parametrize(
+    "empty_field",
+    [
+        "product_line",
+        "product_variant",
+        "search_query",
+    ]
+)
+def test_empty_product_field_raises_error(
+    config_loader: ConfigLoader,
+    temporary_config_path: Path,
+    empty_field: str
+) -> None:
+    """
+    Verifica que los campos de texto no estén vacíos.
+    """
+
+    product = {
+        "product_id": "SGS24",
+        "product_line": (
+            "Samsung Galaxy S24"
+        ),
+        "product_variant": (
+            "Samsung Galaxy S24 Ultra"
+        ),
+        "search_query": (
+            "Samsung Galaxy S24 Ultra"
+        ),
+        "enabled": True
+    }
+
+    product[empty_field] = "   "
+
+    products_config = {
+        "products": [
+            product
+        ]
+    }
+
+    write_json_file(
+        temporary_config_path
+        / "products.json",
+        products_config
+    )
+
+    config_loader.config_path = (
+        temporary_config_path
+    )
+
+    with pytest.raises(
+        ConfigurationError,
+        match=empty_field
+    ):
+        config_loader.load_products()
