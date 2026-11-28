@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Configuración local y credenciales del proyecto
+
+.env
+.env.*
+!.env.example
+
+credentials.json
+service-account.json
+google-credentials.json
+*.key
+*.pem
+
+# Archivos de logs
+
+*.log
+logs/
+
+# Configuración local del editor
+
+.vscode/
+.idea/
+
+# Archivos temporales
+
+*.tmp
+*.temp
+

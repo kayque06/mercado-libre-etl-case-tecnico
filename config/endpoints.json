@@ -1,0 +1,10 @@
+{
+    "base_url": "https://api.mercadolibre.com",
+    "endpoints": {
+        "search": "/sites/{site_id}/search",
+        "items_bulk": "/items/bulk",
+        "users_bulk": "/users/bulk",
+        "currencies": "/currencies",
+        "currency_conversion": "/currency_conversions/search"
+    }
+}
