@@ -13,9 +13,11 @@ import requests
 from src.exceptions import (
     MercadoLibreAPIError,
     MercadoLibreAuthenticationError,
+    MercadoLibreAuthorizationRequiredError,
     MercadoLibreRateLimitError,
     MercadoLibreResourceNotFoundError,
 )
+
 from src.mercado_libre_api import (
     MercadoLibreAPI,
 )
@@ -59,14 +61,16 @@ def mock_session() -> MagicMock:
 
 @pytest.fixture
 def api_client(
-    mock_session: MagicMock
+    mock_session: MagicMock,
+    mock_auth_client: MagicMock,
 ) -> MercadoLibreAPI:
     """
-    Crea el cliente utilizando una sesión simulada.
+    Crea el cliente con HTTP y OAuth simulados.
     """
 
     return MercadoLibreAPI(
-        session=mock_session
+        session=mock_session,
+        auth_client=mock_auth_client,
     )
 
 
@@ -297,6 +301,19 @@ def test_currency_conversion_uses_expected_parameters(
         timeout=30
     )
 
+@pytest.fixture
+def mock_auth_client() -> MagicMock:
+    """
+    Crea un cliente OAuth simulado.
+    """
+
+    auth_client = MagicMock()
+
+    auth_client.get_valid_access_token.return_value = (
+        "access-token-test"
+    )
+
+    return auth_client
 
 @pytest.mark.parametrize(
     (
@@ -483,3 +500,150 @@ def test_close_closes_session(
     api_client.close()
 
     mock_session.close.assert_called_once()
+    
+def test_request_uses_oauth_access_token(
+    api_client: MercadoLibreAPI,
+    mock_session: MagicMock,
+    mock_auth_client: MagicMock,
+) -> None:
+    """
+    Verifica el uso del access token OAuth.
+    """
+
+    mock_session.get.return_value = (
+        create_mock_response(
+            status_code=200,
+            json_content={
+                "results": []
+            },
+        )
+    )
+
+    api_client.search_products(
+        site_id="MLA",
+        product_name="Samsung Galaxy S24",
+        limit=1,
+        offset=0,
+    )
+
+    mock_auth_client.get_valid_access_token.assert_called_once()
+
+    assert (
+        mock_session.headers[
+            "Authorization"
+        ]
+        == "Bearer access-token-test"
+    )
+
+
+def test_request_updates_rotated_access_token(
+    api_client: MercadoLibreAPI,
+    mock_session: MagicMock,
+    mock_auth_client: MagicMock,
+) -> None:
+    """
+    Verifica que cada solicitud use el token
+    más reciente retornado por OAuth.
+    """
+
+    mock_auth_client.get_valid_access_token.side_effect = [
+        "first-access-token",
+        "second-access-token",
+    ]
+
+    mock_session.get.return_value = (
+        create_mock_response(
+            status_code=200,
+            json_content={
+                "results": []
+            },
+        )
+    )
+
+    api_client.search_products(
+        site_id="MLA",
+        product_name="Samsung Galaxy S24",
+        limit=1,
+        offset=0,
+    )
+
+    assert (
+        mock_session.headers[
+            "Authorization"
+        ]
+        == "Bearer first-access-token"
+    )
+
+    api_client.search_products(
+        site_id="MLA",
+        product_name="Samsung Galaxy S24 Ultra",
+        limit=1,
+        offset=0,
+    )
+
+    assert (
+        mock_session.headers[
+            "Authorization"
+        ]
+        == "Bearer second-access-token"
+    )
+
+
+def test_missing_oauth_tokens_raise_authorization_error(
+    mock_session: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """
+    Verifica el error cuando no existen tokens
+    ni configuración OAuth.
+    """
+
+    monkeypatch.delenv(
+        "MERCADO_LIBRE_ACCESS_TOKEN",
+        raising=False,
+    )
+
+    monkeypatch.delenv(
+        "MERCADO_LIBRE_CLIENT_ID",
+        raising=False,
+    )
+
+    monkeypatch.delenv(
+        "MERCADO_LIBRE_CLIENT_SECRET",
+        raising=False,
+    )
+
+    monkeypatch.delenv(
+        "MERCADO_LIBRE_REDIRECT_URI",
+        raising=False,
+    )
+
+    api_client = MercadoLibreAPI(
+        session=mock_session,
+    )
+
+    with pytest.raises(
+        MercadoLibreAuthorizationRequiredError,
+        match="access token",
+    ):
+        api_client.search_products(
+            site_id="MLA",
+            product_name="Samsung Galaxy S24",
+            limit=1,
+            offset=0,
+        )
+
+    mock_session.get.assert_not_called()
+
+
+def test_close_closes_auth_client(
+    api_client: MercadoLibreAPI,
+    mock_auth_client: MagicMock,
+) -> None:
+    """
+    Verifica el cierre del cliente OAuth.
+    """
+
+    api_client.close()
+
+    mock_auth_client.close.assert_called_once()
