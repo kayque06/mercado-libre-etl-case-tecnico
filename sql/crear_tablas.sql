@@ -1,4 +1,4 @@
-﻿/*
+/*
 ==========================================================
 Tabla historica de publicaciones de Mercado Libre
 ==========================================================
@@ -20,7 +20,7 @@ Clustering:
 */
 
 CREATE TABLE IF NOT EXISTS
-`mercado-libre-etl.mercado_libre_etl.publicaciones`
+`mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 (
     -- Auditoria y ejecucion
     job_run_id STRING NOT NULL,
@@ -141,4 +141,5 @@ OPTIONS (
     description = 'Snapshot historico de publicaciones encontradas mediante las APIs oficiales de Mercado Libre. Cada fila representa el estado conocido de una publicacion durante una ejecucion especifica del proceso ETL.',
     require_partition_filter = true
 );
+
 

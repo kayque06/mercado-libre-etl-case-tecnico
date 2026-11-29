@@ -33,7 +33,7 @@ SELECT
     COUNT(DISTINCT user_product_id) AS productos_fisicos_distintos,
     COUNT(DISTINCT catalog_product_id) AS productos_catalogo_distintos
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
     AND seller_id IS NOT NULL
@@ -70,7 +70,7 @@ SELECT
     ) AS cobertura_ventas_porcentaje,
     ROUND(AVG(sold_quantity), 2) AS promedio_ventas
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
     AND seller_id IS NOT NULL
@@ -99,7 +99,7 @@ SELECT
     ROUND(MIN(price_usd), 2) AS precio_minimo_usd,
     ROUND(MAX(price_usd), 2) AS precio_maximo_usd
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
     AND price_usd IS NOT NULL
@@ -133,7 +133,7 @@ SELECT
         2
     ) AS porcentaje_con_garantia
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
 GROUP BY
@@ -158,7 +158,7 @@ SELECT
     COUNTIF(local_pick_up IS TRUE) AS publicaciones_retiro_local,
     COUNTIF(store_pick_up IS TRUE) AS publicaciones_retiro_tienda
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
 GROUP BY
@@ -182,7 +182,7 @@ SELECT
     shipping_tag,
     COUNT(DISTINCT item_id) AS cantidad_publicaciones
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`,
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`,
     UNNEST(shipping_tags) AS shipping_tag
 WHERE
     snapshot_date = fecha_snapshot
@@ -207,7 +207,7 @@ SELECT
     matched_product_variants,
     matched_search_queries
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
     AND search_match_count > 1
@@ -234,7 +234,7 @@ SELECT
     domain_id,
     COUNT(DISTINCT item_id) AS cantidad_publicaciones
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
 GROUP BY
@@ -265,7 +265,7 @@ SELECT
     ROUND(MIN(price_usd), 2) AS precio_minimo_usd,
     ROUND(MAX(price_usd), 2) AS precio_maximo_usd
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
     AND catalog_product_id IS NOT NULL
@@ -297,7 +297,7 @@ SELECT
     stop_time,
     last_updated
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot
     AND parent_item_id IS NOT NULL
@@ -322,7 +322,7 @@ SELECT
     COUNTIF(has_warranty IS TRUE) AS publicaciones_con_garantia,
     COUNTIF(free_shipping IS TRUE) AS publicaciones_envio_gratis
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date BETWEEN fecha_desde AND fecha_hasta
 GROUP BY
@@ -365,6 +365,7 @@ SELECT
         2
     ) AS cobertura_ventas_porcentaje
 FROM
-    `mercado-libre-etl.mercado_libre_etl.publicaciones`
+    `mercado-libre-etl-case.mercado_libre_etl.publicaciones`
 WHERE
     snapshot_date = fecha_snapshot;
+

@@ -1,29 +1,29 @@
 {
-    "api": {
-        "site_id": "MLA",
-        "timeout_seconds": 30,
-        "max_retries": 3,
-        "backoff_factor": 2,
-        "items_bulk_size": 20,
-        "users_bulk_size": 20
-    },
-    "extraction": {
-        "page_size": 50,
-        "max_records_per_product": 500,
-        "only_new_products": true
-    },
-    "currency": {
-        "source_currency": "ARS",
-        "target_currency": "USD"
-    },
-    "data_model": {
-        "type": "snapshot",
-        "load_strategy": "append"
-    },
-    "storage": {
-        "provider": "bigquery",
-        "project_id": "mercado-libre-etl",
-        "dataset_id": "mercado_libre_etl",
-        "table_id": "publicaciones"
-    }
+    "api":  {
+                "site_id":  "MLA",
+                "timeout_seconds":  30,
+                "max_retries":  3,
+                "backoff_factor":  2,
+                "items_bulk_size":  20,
+                "users_bulk_size":  20
+            },
+    "extraction":  {
+                       "page_size":  50,
+                       "max_records_per_product":  500,
+                       "only_new_products":  true
+                   },
+    "currency":  {
+                     "source_currency":  "ARS",
+                     "target_currency":  "USD"
+                 },
+    "data_model":  {
+                       "type":  "snapshot",
+                       "load_strategy":  "append"
+                   },
+    "storage":  {
+                    "provider":  "bigquery",
+                    "project_id":  "mercado-libre-etl-case",
+                    "dataset_id":  "mercado_libre_etl",
+                    "table_id":  "publicaciones"
+                }
 }
