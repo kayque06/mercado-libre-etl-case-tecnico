@@ -37,6 +37,8 @@ def settings() -> dict:
         "extraction": {
             "page_size": 2,
             "max_records_per_product": 3,
+            "catalog_page_size": 2,
+            "max_catalog_records_per_product": 3,
             "only_new_products": True,
         },
         "currency": {
@@ -138,22 +140,14 @@ def test_extractor_loads_configuration(
     """
 
     assert extractor.site_id == "MLA"
-
     assert extractor.page_size == 2
-
-    assert (
-        extractor.max_records_per_product
-        == 3
-    )
-
+    assert extractor.max_records_per_product == 3
+    assert extractor.catalog_page_size == 2
+    assert extractor.max_catalog_records_per_product == 3
     assert extractor.items_bulk_size == 2
-
     assert extractor.users_bulk_size == 2
-
     assert extractor.source_currency == "ARS"
-
     assert extractor.target_currency == "USD"
-
 
 def test_search_enabled_products_uses_search_query(
     extractor: Extractor,
@@ -842,6 +836,16 @@ def test_full_extraction_flow(
         }
     ]
 
+    mock_api.search_catalog_products.return_value = {
+        "results": [
+            {
+                "id": "MLA-CATALOG-100",
+                "name": "Samsung Galaxy S24",
+                "status": "active",
+            }
+        ]
+    }
+
     mock_api.search_products.return_value = {
         "results": [
             {
@@ -908,6 +912,21 @@ def test_full_extraction_flow(
         extracted_data["site_id"]
         == "MLA"
     )
+
+    assert len(
+        extracted_data["catalog_searches"]
+    ) == 1
+
+    catalog_search = (
+        extracted_data["catalog_searches"][0]
+    )
+
+    assert catalog_search["product_id"] == "SGS24"
+    assert (
+        catalog_search["catalog_products"][0]["id"]
+        == "MLA-CATALOG-100"
+    )
+    assert catalog_search["records_found"] == 1
 
     assert (
         extracted_data["source_currency"]
@@ -994,10 +1013,10 @@ def test_api_error_is_converted_to_extraction_error(
     en errores de extracción.
     """
 
-    mock_api.search_products.side_effect = (
+    mock_api.search_catalog_products.side_effect = (
         MercadoLibreAPIError(
             message="Error simulado",
-            endpoint_name="search",
+            endpoint_name="products_search",
         )
     )
 
@@ -1010,7 +1029,6 @@ def test_api_error_is_converted_to_extraction_error(
     ):
         extractor.extract()
 
-
 def test_extractor_close_closes_api(
     extractor: Extractor,
     mock_api: MagicMock
@@ -1022,3 +1040,214 @@ def test_extractor_close_closes_api(
     extractor.close()
 
     mock_api.close.assert_called_once()
+    
+def test_search_enabled_catalog_products(
+    extractor: Extractor,
+    mock_api: MagicMock,
+) -> None:
+    """
+    Verifica la búsqueda de catálogo para todos
+    los productos habilitados.
+    """
+
+    def catalog_side_effect(
+        site_id: str,
+        search_query: str,
+        status: str,
+        limit: int,
+        offset: int,
+    ) -> dict:
+        if search_query == "Samsung Galaxy S24":
+            return {
+                "results": [
+                    {
+                        "id": "MLA-CATALOG-100",
+                        "name": (
+                            "Samsung Galaxy S24"
+                        ),
+                    }
+                ]
+            }
+
+        return {
+            "results": [
+                {
+                    "id": "MLA-CATALOG-200",
+                    "name": (
+                        "Samsung Galaxy S24 Ultra"
+                    ),
+                }
+            ]
+        }
+
+    mock_api.search_catalog_products.side_effect = (
+        catalog_side_effect
+    )
+
+    catalog_searches = (
+        extractor
+        ._search_enabled_catalog_products()
+    )
+
+    assert len(catalog_searches) == 2
+
+    assert (
+        catalog_searches[0][
+            "product_id"
+        ]
+        == "SGS24"
+    )
+
+    assert (
+        catalog_searches[0][
+            "catalog_products"
+        ][0]["id"]
+        == "MLA-CATALOG-100"
+    )
+
+    assert (
+        catalog_searches[1][
+            "product_id"
+        ]
+        == "SGS24ULTRA"
+    )
+
+    assert (
+        catalog_searches[1][
+            "catalog_products"
+        ][0]["id"]
+        == "MLA-CATALOG-200"
+    )
+
+
+def test_search_catalog_products_applies_pagination(
+    extractor: Extractor,
+    mock_api: MagicMock,
+) -> None:
+    """
+    Verifica paginación, límite y deduplicación
+    de productos del catálogo.
+    """
+
+    mock_api.search_catalog_products.side_effect = [
+        {
+            "results": [
+                {
+                    "id": "MLA-CATALOG-100"
+                },
+                {
+                    "id": "MLA-CATALOG-200"
+                },
+            ]
+        },
+        {
+            "results": [
+                {
+                    "id": "MLA-CATALOG-300"
+                }
+            ]
+        },
+    ]
+
+    catalog_products = (
+        extractor._search_catalog_products(
+            search_query=(
+                "Samsung Galaxy S24"
+            )
+        )
+    )
+
+    assert [
+        product["id"]
+        for product in catalog_products
+    ] == [
+        "MLA-CATALOG-100",
+        "MLA-CATALOG-200",
+        "MLA-CATALOG-300",
+    ]
+
+    assert (
+        mock_api
+        .search_catalog_products
+        .call_args_list
+        == [
+            call(
+                site_id="MLA",
+                search_query=(
+                    "Samsung Galaxy S24"
+                ),
+                status="active",
+                limit=2,
+                offset=0,
+            ),
+            call(
+                site_id="MLA",
+                search_query=(
+                    "Samsung Galaxy S24"
+                ),
+                status="active",
+                limit=1,
+                offset=2,
+            ),
+        ]
+    )
+
+
+def test_search_catalog_products_removes_duplicates(
+    extractor: Extractor,
+    mock_api: MagicMock,
+) -> None:
+    """
+    Verifica la deduplicación por catalog product ID.
+    """
+
+    mock_api.search_catalog_products.return_value = {
+        "results": [
+            {
+                "id": "MLA-CATALOG-100"
+            },
+            {
+                "id": " MLA-CATALOG-100 "
+            },
+        ]
+    }
+
+    catalog_products = (
+        extractor._search_catalog_products(
+            search_query=(
+                "Samsung Galaxy S24"
+            )
+        )
+    )
+
+    assert len(catalog_products) == 1
+
+    assert (
+        catalog_products[0]["id"]
+        == "MLA-CATALOG-100"
+    )
+
+
+def test_invalid_catalog_results_raise_extraction_error(
+    extractor: Extractor,
+    mock_api: MagicMock,
+) -> None:
+    """
+    Verifica una respuesta inválida del catálogo.
+    """
+
+    mock_api.search_catalog_products.return_value = {
+        "results": {
+            "id": "MLA-CATALOG-100"
+        }
+    }
+
+    with pytest.raises(
+        DataExtractionError,
+        match="'results' inválido",
+    ):
+        extractor._search_catalog_products(
+            search_query=(
+                "Samsung Galaxy S24"
+            )
+        )

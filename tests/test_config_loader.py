@@ -238,6 +238,8 @@ def test_invalid_site_id_raises_error(
         "extraction": {
             "page_size": 50,
             "max_records_per_product": 500,
+            "catalog_page_size": 10,
+            "max_catalog_records_per_product": 20,
             "only_new_products": True
         },
         "currency": {

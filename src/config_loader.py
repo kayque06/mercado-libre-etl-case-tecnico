@@ -319,6 +319,8 @@ class ConfigLoader:
             required_keys={
                 "page_size",
                 "max_records_per_product",
+                "catalog_page_size",
+                "max_catalog_records_per_product",
                 "only_new_products",
             },
             context="settings.extraction",
