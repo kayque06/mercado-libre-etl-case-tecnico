@@ -626,6 +626,7 @@ class ConfigLoader:
 
         required_endpoints = {
             "search",
+            "products_search",
             "items_bulk",
             "users_bulk",
             "currencies",

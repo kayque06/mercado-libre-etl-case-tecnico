@@ -2,6 +2,7 @@
     "base_url": "https://api.mercadolibre.com",
     "endpoints": {
         "search": "/sites/{site_id}/search",
+        "products_search": "/products/search",
         "items_bulk": "/items/bulk",
         "users_bulk": "/users/bulk",
         "currencies": "/currencies",

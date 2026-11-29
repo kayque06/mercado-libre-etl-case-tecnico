@@ -340,6 +340,124 @@ class MercadoLibreAPI:
 
         return " | ".join(message_parts) if message_parts else default_message
 
+    def search_catalog_products(
+        self,
+        site_id: str,
+        search_query: str,
+        limit: int,
+        offset: int,
+        status: str = "active",
+        domain_id: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        Busca productos oficiales del catálogo.
+
+        Este recurso identifica productos estandarizados
+        y no sustituye la búsqueda de publicaciones.
+        """
+
+        normalized_site_id = (
+            site_id.strip()
+            if isinstance(site_id, str)
+            else ""
+        )
+
+        normalized_query = (
+            search_query.strip()
+            if isinstance(search_query, str)
+            else ""
+        )
+
+        if not normalized_site_id:
+            raise MercadoLibreAPIError(
+                message=(
+                    "El site_id es obligatorio para "
+                    "buscar productos del catálogo."
+                ),
+                endpoint_name="products_search",
+            )
+
+        if not normalized_query:
+            raise MercadoLibreAPIError(
+                message=(
+                    "La consulta es obligatoria para "
+                    "buscar productos del catálogo."
+                ),
+                endpoint_name="products_search",
+            )
+
+        if (
+            isinstance(limit, bool)
+            or not isinstance(limit, int)
+            or limit <= 0
+        ):
+            raise MercadoLibreAPIError(
+                message=(
+                    "El límite de la búsqueda de catálogo "
+                    "debe ser un entero positivo."
+                ),
+                endpoint_name="products_search",
+            )
+
+        if (
+            isinstance(offset, bool)
+            or not isinstance(offset, int)
+            or offset < 0
+        ):
+            raise MercadoLibreAPIError(
+                message=(
+                    "El offset de la búsqueda de catálogo "
+                    "debe ser un entero mayor o igual a cero."
+                ),
+                endpoint_name="products_search",
+            )
+
+        params: dict[str, Any] = {
+            "site_id": normalized_site_id,
+            "q": normalized_query,
+            "status": status,
+            "limit": limit,
+            "offset": offset,
+        }
+
+        if (
+            isinstance(domain_id, str)
+            and domain_id.strip()
+        ):
+            params["domain_id"] = (
+                domain_id.strip()
+            )
+
+        response = self._request(
+            endpoint_name="products_search",
+            params=params,
+        )
+
+        if not isinstance(response, dict):
+            raise MercadoLibreAPIError(
+                message=(
+                    "La búsqueda de productos del catálogo "
+                    "no retornó la estructura esperada."
+                ),
+                endpoint_name="products_search",
+            )
+
+        results = response.get(
+            "results",
+            []
+        )
+
+        if not isinstance(results, list):
+            raise MercadoLibreAPIError(
+                message=(
+                    "La búsqueda de catálogo retornó "
+                    "un campo results inválido."
+                ),
+                endpoint_name="products_search",
+            )
+
+        return response
+    
     def search_products(
         self,
         site_id: str,

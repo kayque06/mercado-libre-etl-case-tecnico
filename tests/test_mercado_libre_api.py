@@ -647,3 +647,207 @@ def test_close_closes_auth_client(
     api_client.close()
 
     mock_auth_client.close.assert_called_once()
+
+def test_search_catalog_products_returns_expected_response(
+    api_client: MercadoLibreAPI,
+    mock_session: MagicMock,
+) -> None:
+    """
+    Verifica una búsqueda exitosa en el catálogo.
+    """
+
+    expected_response = {
+        "paging": {
+            "total": 1,
+            "offset": 0,
+            "limit": 1,
+        },
+        "results": [
+            {
+                "id": "MLA-CATALOG-123",
+                "status": "active",
+                "name": (
+                    "Samsung Galaxy S24 Ultra"
+                ),
+                "domain_id": (
+                    "MLA-CELLPHONES"
+                ),
+            }
+        ],
+    }
+
+    mock_session.get.return_value = (
+        create_mock_response(
+            status_code=200,
+            json_content=expected_response,
+        )
+    )
+
+    response = (
+        api_client.search_catalog_products(
+            site_id="MLA",
+            search_query=(
+                "Samsung Galaxy S24 Ultra"
+            ),
+            status="active",
+            limit=1,
+            offset=0,
+        )
+    )
+
+    assert response == expected_response
+
+    mock_session.get.assert_called_once_with(
+        url=(
+            "https://api.mercadolibre.com"
+            "/products/search"
+        ),
+        params={
+            "site_id": "MLA",
+            "q": "Samsung Galaxy S24 Ultra",
+            "status": "active",
+            "limit": 1,
+            "offset": 0,
+        },
+        timeout=30,
+    )
+
+
+def test_search_catalog_products_accepts_domain_id(
+    api_client: MercadoLibreAPI,
+    mock_session: MagicMock,
+) -> None:
+    """
+    Verifica el filtro opcional por dominio.
+    """
+
+    mock_session.get.return_value = (
+        create_mock_response(
+            status_code=200,
+            json_content={
+                "results": []
+            },
+        )
+    )
+
+    api_client.search_catalog_products(
+        site_id="MLA",
+        search_query="Samsung Galaxy S24",
+        status="active",
+        limit=10,
+        offset=0,
+        domain_id="MLA-CELLPHONES",
+    )
+
+    mock_session.get.assert_called_once_with(
+        url=(
+            "https://api.mercadolibre.com"
+            "/products/search"
+        ),
+        params={
+            "site_id": "MLA",
+            "q": "Samsung Galaxy S24",
+            "status": "active",
+            "limit": 10,
+            "offset": 0,
+            "domain_id": "MLA-CELLPHONES",
+        },
+        timeout=30,
+    )
+
+
+@pytest.mark.parametrize(
+    (
+        "site_id",
+        "search_query",
+        "limit",
+        "offset",
+        "expected_message",
+    ),
+    [
+        (
+            "",
+            "Samsung Galaxy S24",
+            10,
+            0,
+            "site_id",
+        ),
+        (
+            "MLA",
+            "   ",
+            10,
+            0,
+            "consulta",
+        ),
+        (
+            "MLA",
+            "Samsung Galaxy S24",
+            0,
+            0,
+            "límite",
+        ),
+        (
+            "MLA",
+            "Samsung Galaxy S24",
+            10,
+            -1,
+            "offset",
+        ),
+    ],
+)
+def test_invalid_catalog_search_parameters_raise_error(
+    api_client: MercadoLibreAPI,
+    mock_session: MagicMock,
+    site_id: str,
+    search_query: str,
+    limit: int,
+    offset: int,
+    expected_message: str,
+) -> None:
+    """
+    Verifica los parámetros obligatorios del catálogo.
+    """
+
+    with pytest.raises(
+        MercadoLibreAPIError,
+        match=expected_message,
+    ):
+        api_client.search_catalog_products(
+            site_id=site_id,
+            search_query=search_query,
+            limit=limit,
+            offset=offset,
+        )
+
+    mock_session.get.assert_not_called()
+
+
+def test_invalid_catalog_results_raise_error(
+    api_client: MercadoLibreAPI,
+    mock_session: MagicMock,
+) -> None:
+    """
+    Verifica una estructura de catálogo inválida.
+    """
+
+    mock_session.get.return_value = (
+        create_mock_response(
+            status_code=200,
+            json_content={
+                "results": {
+                    "id": "MLA-CATALOG-123"
+                }
+            },
+        )
+    )
+
+    with pytest.raises(
+        MercadoLibreAPIError,
+        match="results inválido",
+    ):
+        api_client.search_catalog_products(
+            site_id="MLA",
+            search_query="Samsung Galaxy S24",
+            limit=1,
+            offset=0,
+        )

@@ -493,3 +493,18 @@ def test_empty_product_field_raises_error(
         match=empty_field
     ):
         config_loader.load_products()
+
+def test_catalog_search_endpoint_is_configured(
+    config_loader: ConfigLoader,
+) -> None:
+    """
+    Verifica el endpoint del buscador de catálogo.
+    """
+
+    endpoint = (
+        config_loader.get_endpoint(
+            "products_search"
+        )
+    )
+
+    assert endpoint == "/products/search"
