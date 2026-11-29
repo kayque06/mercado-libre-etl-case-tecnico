@@ -249,3 +249,6 @@ logs/
 *.tmp
 *.temp
 
+
+# Tokens locales de OAuth
+.secrets/

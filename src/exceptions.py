@@ -97,3 +97,25 @@ class DataLoadError(ETLException):
     """
     Error producido durante la carga de datos.
     """
+
+class TokenStoreError(ETLException):
+    """
+    Error relacionado con la lectura o escritura
+    de credenciales OAuth.
+    """
+
+
+class MercadoLibreOAuthError(ETLException):
+    """
+    Error producido durante el proceso OAuth
+    de Mercado Libre.
+    """
+
+
+class MercadoLibreAuthorizationRequiredError(
+    MercadoLibreOAuthError
+):
+    """
+    Indica que todavía es necesaria la autorización
+    inicial del usuario.
+    """
