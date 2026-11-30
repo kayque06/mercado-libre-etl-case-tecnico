@@ -89,6 +89,9 @@ class Transformer:
             product_matches = self._build_product_matches(
                 extracted_data["product_searches"]
             )
+            catalog_products = self._build_catalog_products(
+                extracted_data["catalog_searches"]
+            )
             conversion = self._parse_currency_conversion(
                 extracted_data["currency_conversion"]
             )
@@ -112,6 +115,7 @@ class Transformer:
                     item=item,
                     user=self._get_user_for_item(item, users),
                     matches=product_matches.get(str(item_id), []),
+                    catalog_products=catalog_products,
                     site_id=site_id,
                     source_currency=source_currency,
                     target_currency=target_currency,
@@ -161,6 +165,7 @@ class Transformer:
             "source_currency",
             "target_currency",
             "currency_conversion",
+            "catalog_searches",
             "product_searches",
             "items",
             "users",
@@ -173,6 +178,11 @@ class Transformer:
             raise DataTransformationError(
                 "Faltan campos obligatorios en la extracción: "
                 f"{formatted_fields}"
+            )
+
+        if not isinstance(extracted_data["catalog_searches"], list):
+            raise DataTransformationError(
+                "catalog_searches debe ser una lista."
             )
 
         if not isinstance(extracted_data["product_searches"], list):
@@ -237,6 +247,121 @@ class Transformer:
         return matches_by_item
 
     @staticmethod
+    def _build_catalog_products(
+        catalog_searches: list[dict[str, Any]],
+    ) -> list[dict[str, Any]]:
+        """
+        Consolida productos oficiales encontrados en el catálogo.
+        """
+
+        catalog_products: list[dict[str, Any]] = []
+        seen_product_ids: set[str] = set()
+
+        for catalog_search in catalog_searches:
+            if not isinstance(catalog_search, dict):
+                continue
+
+            configured_product_id = str(
+                catalog_search.get("product_id", "")
+            ).strip()
+            products = catalog_search.get("catalog_products", [])
+
+            if not isinstance(products, list):
+                continue
+
+            for product in products:
+                if not isinstance(product, dict):
+                    continue
+
+                product_id = str(product.get("id", "")).strip()
+                if not product_id or product_id in seen_product_ids:
+                    continue
+
+                seen_product_ids.add(product_id)
+                normalized_product = dict(product)
+                normalized_product["id"] = product_id
+                normalized_product["configured_product_id"] = (
+                    configured_product_id
+                )
+                catalog_products.append(normalized_product)
+
+        return catalog_products
+
+    @classmethod
+    def _match_catalog_product(
+        cls,
+        item: dict[str, Any],
+        catalog_products: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        """
+        Relaciona un anuncio con el catálogo por identificador exacto,
+        GTIN o marca y modelo normalizados.
+        """
+
+        item_attributes = cls._list_of_dicts(item.get("attributes"))
+        item_catalog_id = str(item.get("catalog_product_id") or "").strip()
+        item_gtin = cls._normalize_text(
+            cls._get_structured_value(item_attributes, ATTRIBUTE_GTIN)
+        )
+        item_brand = cls._normalize_text(
+            cls._get_structured_value(item_attributes, ATTRIBUTE_BRAND)
+        )
+        item_model = cls._normalize_text(
+            cls._get_structured_value(item_attributes, ATTRIBUTE_MODEL)
+        )
+
+        candidates: list[tuple[str, dict[str, Any]]] = []
+
+        for product in catalog_products:
+            product_id = str(product.get("id") or "").strip()
+            product_attributes = cls._list_of_dicts(
+                product.get("attributes")
+            )
+            product_gtin = cls._normalize_text(
+                cls._get_structured_value(product_attributes, ATTRIBUTE_GTIN)
+            )
+            product_brand = cls._normalize_text(
+                cls._get_structured_value(product_attributes, ATTRIBUTE_BRAND)
+            )
+            product_model = cls._normalize_text(
+                cls._get_structured_value(product_attributes, ATTRIBUTE_MODEL)
+            )
+
+            if item_catalog_id and product_id == item_catalog_id:
+                candidates.append(("catalog_product_id", product))
+            elif item_gtin and product_gtin == item_gtin:
+                candidates.append(("gtin", product))
+            elif (
+                item_brand
+                and item_model
+                and product_brand == item_brand
+                and product_model == item_model
+            ):
+                candidates.append(("brand_model", product))
+
+        if not candidates:
+            return {
+                "found": False,
+                "method": None,
+                "count": 0,
+                "product": {},
+            }
+
+        method_priority = {
+            "catalog_product_id": 0,
+            "gtin": 1,
+            "brand_model": 2,
+        }
+        candidates.sort(key=lambda entry: method_priority[entry[0]])
+
+        return {
+            "found": True,
+            "method": candidates[0][0],
+            "count": len(candidates),
+            "product": candidates[0][1],
+        }
+
+    @staticmethod
     def _parse_currency_conversion(
         currency_conversion: dict[str, Any],
     ) -> dict[str, Any]:
@@ -271,6 +396,7 @@ class Transformer:
         item: dict[str, Any],
         user: dict[str, Any],
         matches: list[dict[str, str]],
+        catalog_products: list[dict[str, Any]],
         site_id: str,
         source_currency: str,
         target_currency: str,
@@ -347,6 +473,17 @@ class Transformer:
             seller_reputation.get("transactions")
         )
 
+        catalog_match = self._match_catalog_product(
+            item=item,
+            catalog_products=catalog_products,
+        )
+        catalog_product = self._dictionary(
+            catalog_match["product"]
+        )
+        catalog_attributes = self._list_of_dicts(
+            catalog_product.get("attributes")
+        )
+
         return {
             "job_run_id": self.job_run_id,
             "job_run": self.job_run,
@@ -384,6 +521,25 @@ class Transformer:
             "domain_id": item.get("domain_id"),
             "listing_type_id": item.get("listing_type_id"),
             "catalog_product_id": item.get("catalog_product_id"),
+            "catalog_match_found": catalog_match["found"],
+            "catalog_match_method": catalog_match["method"],
+            "catalog_match_count": catalog_match["count"],
+            "catalog_search_product_id": catalog_product.get("id"),
+            "catalog_search_product_name": catalog_product.get("name"),
+            "catalog_search_status": catalog_product.get("status"),
+            "catalog_search_domain_id": catalog_product.get("domain_id"),
+            "catalog_detected_brand": self._get_structured_value(
+                catalog_attributes, ATTRIBUTE_BRAND
+            ),
+            "catalog_detected_line": self._get_structured_value(
+                catalog_attributes, ATTRIBUTE_LINE
+            ),
+            "catalog_detected_model": self._get_structured_value(
+                catalog_attributes, ATTRIBUTE_MODEL
+            ),
+            "catalog_gtin": self._get_structured_value(
+                catalog_attributes, ATTRIBUTE_GTIN
+            ),
             "catalog_listing": self._to_bool(item.get("catalog_listing")),
             "user_product_id": item.get("user_product_id"),
             "family_id": item.get("family_id"),
@@ -857,6 +1013,17 @@ class Transformer:
             "domain_id",
             "listing_type_id",
             "catalog_product_id",
+            "catalog_match_found",
+            "catalog_match_method",
+            "catalog_match_count",
+            "catalog_search_product_id",
+            "catalog_search_product_name",
+            "catalog_search_status",
+            "catalog_search_domain_id",
+            "catalog_detected_brand",
+            "catalog_detected_line",
+            "catalog_detected_model",
+            "catalog_gtin",
             "catalog_listing",
             "user_product_id",
             "family_id",
@@ -925,6 +1092,7 @@ class Transformer:
 
         integer_columns = [
             "search_match_count",
+            "catalog_match_count",
             "variation_count",
             "seller_id",
             "seller_transactions_total",
@@ -934,6 +1102,7 @@ class Transformer:
         ]
 
         boolean_columns = [
+            "catalog_match_found",
             "catalog_listing",
             "is_dual_sim",
             "has_warranty",

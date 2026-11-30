@@ -115,6 +115,29 @@ def extracted_data() -> dict:
             "rate": 0.001,
             "creation_date": "2026-11-28T10:00:00Z",
         },
+        "catalog_searches": [
+            {
+                "product_id": "SGS24ULTRA",
+                "product_line": "Samsung Galaxy S24",
+                "product_variant": "Samsung Galaxy S24 Ultra",
+                "search_query": "Samsung Galaxy S24 Ultra",
+                "records_found": 1,
+                "catalog_products": [
+                    {
+                        "id": "MLA-CATALOG-100",
+                        "name": "Samsung Galaxy S24 Ultra 256 GB",
+                        "status": "active",
+                        "domain_id": "MLA-CELLPHONES",
+                        "attributes": [
+                            {"id": "BRAND", "value_name": "Samsung"},
+                            {"id": "LINE", "value_name": "Galaxy S"},
+                            {"id": "MODEL", "value_name": "Galaxy S24 Ultra"},
+                            {"id": "GTIN", "value_name": "7891234567890"},
+                        ],
+                    }
+                ],
+            }
+        ],
         "product_searches": [
             {
                 "product_id": "SGS24",
@@ -360,6 +383,48 @@ def test_transform_extracts_product_attributes(
     assert bool(row["is_dual_sim"]) is True
 
 
+def test_transform_matches_official_catalog_product(
+    transformer: Transformer,
+    extracted_data: dict,
+) -> None:
+    """
+    Verifica la asociación exacta con el producto oficial.
+    """
+
+    row = transformer.transform(extracted_data).iloc[0]
+
+    assert bool(row["catalog_match_found"]) is True
+    assert row["catalog_match_method"] == "catalog_product_id"
+    assert row["catalog_match_count"] == 1
+    assert row["catalog_search_product_id"] == "MLA-CATALOG-100"
+    assert row["catalog_search_product_name"] == (
+        "Samsung Galaxy S24 Ultra 256 GB"
+    )
+    assert row["catalog_search_status"] == "active"
+    assert row["catalog_search_domain_id"] == "MLA-CELLPHONES"
+    assert row["catalog_detected_brand"] == "Samsung"
+    assert row["catalog_detected_line"] == "Galaxy S"
+    assert row["catalog_detected_model"] == "Galaxy S24 Ultra"
+    assert row["catalog_gtin"] == "7891234567890"
+
+
+def test_transform_preserves_item_without_catalog_match(
+    transformer: Transformer,
+    extracted_data: dict,
+) -> None:
+    """
+    Verifica que la ausencia de catálogo no elimine el anuncio.
+    """
+
+    extracted_data["catalog_searches"] = []
+    row = transformer.transform(extracted_data).iloc[0]
+
+    assert row["item_id"] == "MLA100"
+    assert bool(row["catalog_match_found"]) is False
+    assert row["catalog_match_count"] == 0
+    assert pd.isna(row["catalog_search_product_id"])
+
+
 def test_transform_associates_seller_and_reputation(
     transformer: Transformer,
     extracted_data: dict,
@@ -548,6 +613,8 @@ def test_transform_normalizes_dataframe_types(
     assert str(dataframe["seller_id"].dtype) == "Int64"
     assert str(dataframe["sold_quantity"].dtype) == "Int64"
     assert str(dataframe["search_match_count"].dtype) == "Int64"
+    assert str(dataframe["catalog_match_count"].dtype) == "Int64"
+    assert str(dataframe["catalog_match_found"].dtype) == "boolean"
     assert str(dataframe["has_warranty"].dtype) == "boolean"
     assert str(dataframe["free_shipping"].dtype) == "boolean"
 
@@ -574,6 +641,7 @@ def test_invalid_conversion_rate_raises_error(
     [
         "site_id",
         "currency_conversion",
+        "catalog_searches",
         "product_searches",
         "items",
         "users",
