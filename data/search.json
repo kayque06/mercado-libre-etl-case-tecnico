@@ -1,0 +1,116 @@
+{
+  "_metadata": {
+    "data_type": "synthetic",
+    "purpose": "Demonstracao tecnica do pipeline ETL do case Mercado Livre",
+    "source_basis": "Estruturas de resposta exemplificadas na documentacao oficial do Mercado Livre",
+    "not_production_data": true,
+    "generated_at": "2026-11-27T22:11:42-03:00",
+    "endpoint": "/sites/{SITE_ID}/search",
+    "fixture_role": "Descobrir IDs de publicacoes por termo de busca"
+  },
+  "responses": [
+    {
+      "request": {
+        "site_id": "MLA",
+        "q": "Samsung Galaxy S24",
+        "condition": "new",
+        "limit": 50,
+        "offset": 0
+      },
+      "response": {
+        "query": "Samsung Galaxy S24",
+        "paging": {
+          "total": 14,
+          "limit": 50,
+          "offset": 0
+        },
+        "results": [
+          {
+            "id": "MLA-DEMO-001",
+            "title": "Samsung Galaxy S24 demonstrativo 01",
+            "seller_id": 1001,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-002",
+            "title": "Samsung Galaxy S24 demonstrativo 02",
+            "seller_id": 1001,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-003",
+            "title": "Samsung Galaxy S24 demonstrativo 03",
+            "seller_id": 1001,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-004",
+            "title": "Samsung Galaxy S24 demonstrativo 04",
+            "seller_id": 1001,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-005",
+            "title": "Samsung Galaxy S24 demonstrativo 05",
+            "seller_id": 1002,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-006",
+            "title": "Samsung Galaxy S24 demonstrativo 06",
+            "seller_id": 1002,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-007",
+            "title": "Samsung Galaxy S24 demonstrativo 07",
+            "seller_id": 1002,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-008",
+            "title": "Samsung Galaxy S24 demonstrativo 08",
+            "seller_id": 1003,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-009",
+            "title": "Samsung Galaxy S24 demonstrativo 09",
+            "seller_id": 1003,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-010",
+            "title": "Samsung Galaxy S24 demonstrativo 10",
+            "seller_id": 1003,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-011",
+            "title": "Samsung Galaxy S24 demonstrativo 11",
+            "seller_id": 1004,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-012",
+            "title": "Samsung Galaxy S24 demonstrativo 12",
+            "seller_id": 1004,
+            "condition": "new"
+          },
+          {
+            "id": "MLA-DEMO-013",
+            "title": "Samsung Galaxy S24 demonstrativo 13",
+            "seller_id": 1005,
+            "condition": "used"
+          },
+          {
+            "id": "MLA-DEMO-014",
+            "title": "Samsung Galaxy S24 demonstrativo 14",
+            "seller_id": 1006,
+            "condition": "new"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "_metadata": {
+    "data_type": "synthetic",
+    "purpose": "Demonstracao tecnica do pipeline ETL do case Mercado Livre",
+    "source_basis": "Estruturas de resposta exemplificadas na documentacao oficial do Mercado Livre",
+    "not_production_data": true,
+    "generated_at": "2026-11-27T22:11:42-03:00",
+    "endpoint": "/products/search",
+    "fixture_role": "Enriquecimento opcional do produto de catalogo"
+  },
+  "responses": [
+    {
+      "request": {
+        "status": "active",
+        "site_id": "MLA",
+        "q": "Samsung Galaxy S24",
+        "limit": 10,
+        "offset": 0
+      },
+      "response": {
+        "keywords": "Samsung Galaxy S24",
+        "paging": {
+          "total": 1,
+          "limit": 10,
+          "offset": 0
+        },
+        "results": [
+          {
+            "id": "MLA-CATALOG-S24-DEMO",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "status": "active",
+            "domain_id": "MLA-CELLPHONES",
+            "settings": {
+              "listing_strategy": "catalog_required"
+            },
+            "name": "Samsung Galaxy S24 256 GB 8 GB RAM demonstrativo",
+            "main_features": [],
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_id": "206",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_id": "DEMO-LINE",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_id": "DEMO-MODEL",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_id": "DEMO-256",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_id": "DEMO-8",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_id": "DEMO-BLACK",
+                "value_name": "Preto"
+              },
+              {
+                "id": "GTIN",
+                "name": "Codigo universal de produto",
+                "value_id": null,
+                "value_name": "0000000000000"
+              }
+            ],
+            "pictures": [],
+            "parent_id": null,
+            "children_ids": []
+          }
+        ]
+      }
+    }
+  ]
+}

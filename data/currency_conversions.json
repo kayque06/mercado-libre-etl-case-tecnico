@@ -1,0 +1,29 @@
+{
+  "_metadata": {
+    "data_type": "synthetic",
+    "purpose": "Demonstracao tecnica do pipeline ETL do case Mercado Livre",
+    "source_basis": "Estruturas de resposta exemplificadas na documentacao oficial do Mercado Livre",
+    "not_production_data": true,
+    "generated_at": "2026-11-27T22:11:42-03:00",
+    "endpoint": "/currency_conversions/search",
+    "fixture_role": "Converter ARS para USD; taxa meramente ilustrativa"
+  },
+  "responses": [
+    {
+      "request": {
+        "from": "ARS",
+        "to": "USD",
+        "headers": {
+          "x-format-new": "true"
+        }
+      },
+      "response": {
+        "currency_base": "ARS",
+        "currency_quote": "USD",
+        "rate": 0.001,
+        "inv_rate": 1000,
+        "creation_date": "2026-11-27T12:00:00.000+00:00"
+      }
+    }
+  ]
+}

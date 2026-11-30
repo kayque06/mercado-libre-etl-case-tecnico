@@ -1,31 +1,33 @@
 {
-    "api":  {
-                "site_id":  "MLA",
-                "timeout_seconds":  30,
-                "max_retries":  3,
-                "backoff_factor":  2,
-                "items_bulk_size":  20,
-                "users_bulk_size":  20
-            },
-    "extraction": {
-        "page_size": 50,
-        "max_records_per_product": 500,
-        "catalog_page_size": 10,
-        "max_catalog_records_per_product": 20,
-        "only_new_products": true
-    },
-    "currency":  {
-                     "source_currency":  "ARS",
-                     "target_currency":  "USD"
-                 },
-    "data_model":  {
-                       "type":  "snapshot",
-                       "load_strategy":  "append"
-                   },
-    "storage":  {
-                    "provider":  "bigquery",
-                    "project_id":  "mercado-libre-etl-case",
-                    "dataset_id":  "mercado_libre_etl",
-                    "table_id":  "publicaciones"
-                }
+  "source": {
+    "mode": "file",
+    "data_directory": "data"
+  },
+  "api": {
+    "site_id": "MLA",
+    "timeout_seconds": 30,
+    "max_retries": 3,
+    "backoff_factor": 2,
+    "items_bulk_size": 20
+  },
+  "extraction": {
+    "page_size": 50,
+    "max_records_per_product": 500,
+    "only_new_products": true
+  },
+  "currency": {
+    "source_currency": "ARS",
+    "target_currency": "USD"
+  },
+  "storage": {
+    "provider": "bigquery",
+    "project_id": "mercado-libre-etl-case",
+    "dataset_id": "mercado_libre_etl",
+    "table_id": "tb_publicaciones_mercado_libre",
+    "load_to_bigquery": false
+  },
+  "result": {
+    "directory": "result",
+    "file_name": "tb_publicaciones_mercado_libre.csv"
+  }
 }

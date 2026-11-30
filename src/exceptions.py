@@ -1,121 +1,76 @@
 """
-Excepciones personalizadas de la aplicación.
-
-Estas excepciones permiten diferenciar errores de configuración,
-comunicación con la API, transformación y carga de datos.
+Exceções controladas do processo ETL.
 """
 
 
 class ETLException(Exception):
-    """
-    Excepción base del proceso ETL.
-    """
+    """Exceção base do processo ETL."""
 
 
 class ConfigurationError(ETLException):
-    """
-    Error relacionado con configuraciones inválidas o incompletas.
-    """
+    """Erro de configuração."""
 
 
 class MercadoLibreAPIError(ETLException):
-    """
-    Error general durante la comunicación con la API de Mercado Libre.
-    """
+    """Erro geral da API do Mercado Livre."""
 
     def __init__(
         self,
         message: str,
         status_code: int | None = None,
-        endpoint_name: str | None = None
-    ):
+        endpoint_name: str | None = None,
+    ) -> None:
         self.status_code = status_code
         self.endpoint_name = endpoint_name
 
-        error_details = []
+        details = []
 
         if status_code is not None:
-            error_details.append(
+            details.append(
                 f"status_code={status_code}"
             )
 
         if endpoint_name:
-            error_details.append(
+            details.append(
                 f"endpoint={endpoint_name}"
             )
 
-        if error_details:
-            formatted_message = (
-                f"{message} "
-                f"({', '.join(error_details)})"
-            )
-        else:
-            formatted_message = message
+        suffix = (
+            f" ({', '.join(details)})"
+            if details
+            else ""
+        )
 
         super().__init__(
-            formatted_message
+            f"{message}{suffix}"
         )
 
 
 class MercadoLibreAuthenticationError(
     MercadoLibreAPIError
 ):
-    """
-    Error de autenticación o autorización en Mercado Libre.
-    """
+    """Erro HTTP 401 ou 403."""
 
 
 class MercadoLibreRateLimitError(
     MercadoLibreAPIError
 ):
-    """
-    Error producido por exceso de solicitudes a la API.
-    """
+    """Erro HTTP 429."""
 
 
 class MercadoLibreResourceNotFoundError(
     MercadoLibreAPIError
 ):
-    """
-    Error producido cuando un recurso no fue encontrado.
-    """
+    """Erro HTTP 404."""
 
 
 class DataExtractionError(ETLException):
-    """
-    Error producido durante la etapa de extracción.
-    """
+    """Erro na etapa de extração."""
 
 
 class DataTransformationError(ETLException):
-    """
-    Error producido durante la etapa de transformación.
-    """
+    """Erro na etapa de transformação."""
 
 
 class DataLoadError(ETLException):
-    """
-    Error producido durante la carga de datos.
-    """
-
-class TokenStoreError(ETLException):
-    """
-    Error relacionado con la lectura o escritura
-    de credenciales OAuth.
-    """
-
-
-class MercadoLibreOAuthError(ETLException):
-    """
-    Error producido durante el proceso OAuth
-    de Mercado Libre.
-    """
-
-
-class MercadoLibreAuthorizationRequiredError(
-    MercadoLibreOAuthError
-):
-    """
-    Indica que todavía es necesaria la autorización
-    inicial del usuario.
-    """
+    """Erro na etapa de carga."""

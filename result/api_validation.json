@@ -1,0 +1,36 @@
+{
+  "purpose": "Evidência sanitizada das validações de acesso realizadas antes do uso dos dados sintéticos.",
+  "credentials_included": false,
+  "endpoints": [
+    {
+      "name": "currencies",
+      "path": "/currencies",
+      "status_code": 200,
+      "result": "success"
+    },
+    {
+      "name": "currency_conversion",
+      "path": "/currency_conversions/search",
+      "status_code": 401,
+      "result": "authentication_required"
+    },
+    {
+      "name": "products_search",
+      "path": "/products/search",
+      "status_code": 403,
+      "result": "access_denied"
+    },
+    {
+      "name": "search",
+      "path": "/sites/MLA/search",
+      "status_code": 403,
+      "result": "access_denied"
+    },
+    {
+      "name": "items_bulk",
+      "path": "/items/bulk",
+      "status_code": 401,
+      "result": "authentication_required"
+    }
+  ]
+}

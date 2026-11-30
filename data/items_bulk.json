@@ -1,0 +1,1036 @@
+{
+  "_metadata": {
+    "data_type": "synthetic",
+    "purpose": "Demonstracao tecnica do pipeline ETL do case Mercado Livre",
+    "source_basis": "Estruturas de resposta exemplificadas na documentacao oficial do Mercado Livre",
+    "not_production_data": true,
+    "generated_at": "2026-11-27T22:11:42-03:00",
+    "endpoint": "/items/bulk",
+    "fixture_role": "Enriquecer publicacoes em lotes"
+  },
+  "responses": [
+    {
+      "request": {
+        "ids": [
+          "MLA-DEMO-001",
+          "MLA-DEMO-002",
+          "MLA-DEMO-003",
+          "MLA-DEMO-004",
+          "MLA-DEMO-005",
+          "MLA-DEMO-006",
+          "MLA-DEMO-007",
+          "MLA-DEMO-008",
+          "MLA-DEMO-009",
+          "MLA-DEMO-010",
+          "MLA-DEMO-011",
+          "MLA-DEMO-012",
+          "MLA-DEMO-013",
+          "MLA-DEMO-014"
+        ]
+      },
+      "response": [
+        {
+          "id": "MLA-DEMO-001",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-001",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 01",
+            "seller_id": 1001,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1150000,
+            "base_price": 1150000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 11,
+            "sold_quantity": 24,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": "2230280",
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "90 dias"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-001",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [
+                "mandatory_free_shipping"
+              ],
+              "logistic_type": "fulfillment",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 90 dias",
+            "status": "active",
+            "date_created": "2026-11-02T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Preto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-002",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-002",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 02",
+            "seller_id": 1001,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1185000,
+            "base_price": 1185000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 12,
+            "sold_quantity": 18,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": "2230280",
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "90 dias"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-002",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "cross_docking",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 90 dias",
+            "status": "active",
+            "date_created": "2026-11-03T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Cinza"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-003",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-003",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 03",
+            "seller_id": 1001,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1210000,
+            "base_price": 1210000,
+            "original_price": 1290000,
+            "currency_id": "ARS",
+            "available_quantity": 13,
+            "sold_quantity": 31,
+            "sale_terms": [],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-003",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": false,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "xd_drop_off",
+              "store_pick_up": false
+            },
+            "warranty": null,
+            "status": "active",
+            "date_created": "2026-11-04T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Preto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-004",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-004",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 04",
+            "seller_id": 1001,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1250000,
+            "base_price": 1250000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 14,
+            "sold_quantity": 12,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": "2230280",
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "90 dias"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-004",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [
+                "self_service_in"
+              ],
+              "logistic_type": "fulfillment",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 90 dias",
+            "status": "active",
+            "date_created": "2026-11-05T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Cinza"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-005",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-005",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 05",
+            "seller_id": 1002,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1120000,
+            "base_price": 1120000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 15,
+            "sold_quantity": 8,
+            "sale_terms": [],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-005",
+            "shipping": {
+              "mode": "me1",
+              "local_pick_up": true,
+              "free_shipping": false,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "default",
+              "store_pick_up": false
+            },
+            "warranty": null,
+            "status": "active",
+            "date_created": "2026-11-06T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Preto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-006",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-006",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 06",
+            "seller_id": 1002,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1190000,
+            "base_price": 1190000,
+            "original_price": 1270000,
+            "currency_id": "ARS",
+            "available_quantity": 16,
+            "sold_quantity": 15,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": "2230280",
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "90 dias"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-006",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "cross_docking",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 90 dias",
+            "status": "active",
+            "date_created": "2026-11-07T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Cinza"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-007",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-007",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 07",
+            "seller_id": 1002,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1275000,
+            "base_price": 1275000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 17,
+            "sold_quantity": 22,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": "2230280",
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "90 dias"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-007",
+            "shipping": {
+              "mode": "custom",
+              "local_pick_up": true,
+              "free_shipping": false,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "custom",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 90 dias",
+            "status": "active",
+            "date_created": "2026-11-08T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Preto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-008",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-008",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 08",
+            "seller_id": 1003,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1230000,
+            "base_price": 1230000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 18,
+            "sold_quantity": 17,
+            "sale_terms": [],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-008",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "fulfillment",
+              "store_pick_up": true
+            },
+            "warranty": null,
+            "status": "active",
+            "date_created": "2026-11-09T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Cinza"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-009",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-009",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 09",
+            "seller_id": 1003,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1175000,
+            "base_price": 1175000,
+            "original_price": 1255000,
+            "currency_id": "ARS",
+            "available_quantity": 19,
+            "sold_quantity": 11,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": "2230280",
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "90 dias"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-009",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": false,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "xd_drop_off",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 90 dias",
+            "status": "active",
+            "date_created": "2026-11-10T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Preto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-010",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-010",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 10",
+            "seller_id": 1003,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1300000,
+            "base_price": 1300000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 20,
+            "sold_quantity": 29,
+            "sale_terms": [],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-010",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [
+                "mandatory_free_shipping"
+              ],
+              "logistic_type": "cross_docking",
+              "store_pick_up": false
+            },
+            "warranty": null,
+            "status": "active",
+            "date_created": "2026-11-11T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Cinza"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-011",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-011",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 11",
+            "seller_id": 1004,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1160000,
+            "base_price": 1160000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 21,
+            "sold_quantity": 6,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": "2230280",
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "90 dias"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-011",
+            "shipping": {
+              "mode": "me1",
+              "local_pick_up": true,
+              "free_shipping": false,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "default",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 90 dias",
+            "status": "active",
+            "date_created": "2026-11-12T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Preto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-012",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-012",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 12",
+            "seller_id": 1004,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1280000,
+            "base_price": 1280000,
+            "original_price": 1360000,
+            "currency_id": "ARS",
+            "available_quantity": 22,
+            "sold_quantity": null,
+            "sale_terms": [],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-012",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": false,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "fulfillment",
+              "store_pick_up": true
+            },
+            "warranty": null,
+            "status": "active",
+            "date_created": "2026-11-13T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Cinza"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-013",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-DEMO-013",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 demonstrativo 13",
+            "seller_id": 1005,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 900000,
+            "base_price": 900000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 23,
+            "sold_quantity": 20,
+            "sale_terms": [],
+            "condition": "used",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_special",
+            "permalink": "https://example.invalid/items/MLA-DEMO-013",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "cross_docking",
+              "store_pick_up": false
+            },
+            "warranty": null,
+            "status": "active",
+            "date_created": "2026-11-14T12:00:00.000Z",
+            "last_updated": "2026-11-27T18:00:00.000Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Preto"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MLA-DEMO-014",
+          "status_code": 404,
+          "body": {
+            "message": "Synthetic item not found"
+          }
+        }
+      ]
+    }
+  ]
+}

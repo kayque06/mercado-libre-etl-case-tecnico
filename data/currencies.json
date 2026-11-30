@@ -1,0 +1,24 @@
+{
+  "_metadata": {
+    "data_type": "reference",
+    "purpose": "Metadados de moedas utilizados pelo pipeline",
+    "source_basis": "Resposta anonima observada no endpoint /currencies",
+    "not_production_data": false,
+    "endpoint": "/currencies",
+    "generated_at": "2026-11-27T22:11:42-03:00"
+  },
+  "response": [
+    {
+      "id": "ARS",
+      "symbol": "$",
+      "description": "Peso argentino",
+      "decimal_places": 2
+    },
+    {
+      "id": "USD",
+      "symbol": "US$",
+      "description": "Dolar",
+      "decimal_places": 2
+    }
+  ]
+}

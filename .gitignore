@@ -252,3 +252,36 @@ logs/
 
 # Tokens locales de OAuth
 .secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Testes
+.pytest_cache/
+
+# Credenciais
+.env
+.env.*
+!.env.example
+.secrets/
+credentials.json
+service-account.json
+google-credentials.json
+*.key
+*.pem
+
+# Ambientes
+.venv/
+venv/
+env/
+
+# Editores
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.tmp
+*.temp
+PROJECT_REVIEW.txt
+backup_*/

@@ -1,109 +1,47 @@
-"""
-Punto de entrada y orquestacion del proceso ETL.
-"""
+"""Ponto de entrada do ETL."""
 
 import sys
-from typing import Any, Callable
-
 from src.config_loader import ConfigLoader
 from src.exceptions import ETLException
 from src.extract import Extractor
 from src.load import Loader
-from src.logger import setup_logger
 from src.transform import Transformer
 
 
-logger = setup_logger(__name__)
+def run_pipeline():
+    config = ConfigLoader()
+    settings = config.load_settings()
+    mode = settings["source"]["mode"]
+    print("=" * 60)
+    print("MERCADO LIBRE ETL")
+    print(f"Fonte configurada: {mode}")
+    print(f"Dados sintéticos: {'sim' if mode == 'file' else 'não'}")
+    if mode == "file":
+        print("Motivo: execução demonstrativa sem Access Token válido.")
+        print("Evidência: result/api_validation.json")
+    print("=" * 60)
+    with Extractor(config_loader=config) as extractor:
+        extracted = extractor.extract()
+    dataframe = Transformer(config_loader=config).transform(extracted)
+    loader = Loader(settings)
+    loaded = loader.load(dataframe)
+    result_path = f"{settings['result']['directory']}/{settings['result']['file_name']}"
+    print(f"Publicações extraídas: {len(extracted.get('items', {}))}")
+    print(f"Registros transformados: {len(dataframe)}")
+    print(f"Arquivo final: {result_path}")
+    print(f"Registros carregados no BigQuery: {loaded}")
+    return {"extracted": len(extracted.get("items", {})), "transformed": len(dataframe), "loaded": loaded}
 
 
-def run_pipeline(
-    config_loader_factory: Callable[[], ConfigLoader] = ConfigLoader,
-    extractor_factory: Callable[..., Extractor] = Extractor,
-    transformer_factory: Callable[..., Transformer] = Transformer,
-    loader_factory: Callable[..., Loader] = Loader,
-) -> dict[str, Any]:
-    """
-    Ejecuta el flujo completo y retorna un resumen de la ejecucion.
-    """
-
-    logger.info("========================================")
-    logger.info("Inicio del proceso ETL")
-    logger.info("========================================")
-
-    config_loader = config_loader_factory()
-    settings = config_loader.load_settings()
-
-    storage_settings = settings["storage"]
-    data_model_settings = settings["data_model"]
-
-    transformer = transformer_factory(
-        config_loader=config_loader
-    )
-
-    loader = loader_factory(
-        project_id=storage_settings["project_id"],
-        dataset_id=storage_settings["dataset_id"],
-        table_id=storage_settings["table_id"],
-        load_strategy=data_model_settings["load_strategy"],
-    )
-
-    with extractor_factory(
-        config_loader=config_loader
-    ) as extractor:
-        extracted_data = extractor.extract()
-
-    dataframe = transformer.transform(
-        extracted_data
-    )
-
-    loaded_records = loader.load(
-        dataframe
-    )
-
-    summary = {
-        "job_run_id": transformer.job_run_id,
-        "extracted_items": len(
-            extracted_data.get("items", {})
-        ),
-        "transformed_records": len(dataframe),
-        "loaded_records": loaded_records,
-    }
-
-    logger.info(
-        "Proceso ETL completado. "
-        f"Job run ID: {summary['job_run_id']}. "
-        f"Publicaciones extraidas: "
-        f"{summary['extracted_items']}. "
-        f"Registros transformados: "
-        f"{summary['transformed_records']}. "
-        f"Registros cargados: "
-        f"{summary['loaded_records']}."
-    )
-    logger.info("========================================")
-
-    return summary
-
-
-def main() -> int:
-    """
-    Ejecuta el pipeline y retorna un codigo de salida del proceso.
-    """
-
+def main():
     try:
         run_pipeline()
         return 0
-
     except ETLException as error:
-        logger.error(
-            "El proceso ETL finalizo con un error controlado: "
-            f"{error}"
-        )
+        print(f"Erro controlado: {error}")
         return 1
-
-    except Exception:
-        logger.exception(
-            "El proceso ETL finalizo con un error inesperado."
-        )
+    except Exception as error:
+        print(f"Erro inesperado: {type(error).__name__}: {error}")
         return 1
 
 
