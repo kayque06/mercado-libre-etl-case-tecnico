@@ -1,11 +1,15 @@
 {
   "_metadata": {
-    "data_type": "reference",
-    "purpose": "Metadados de moedas utilizados pelo pipeline",
-    "source_basis": "Resposta anonima observada no endpoint /currencies",
-    "not_production_data": false,
+    "data_type": "synthetic_calibrated",
+    "purpose": "DemonstraÃ§Ã£o tÃ©cnica do pipeline ETL com volume ampliado e distribuiÃ§Ãµes nÃ£o uniformes",
+    "source_basis": "Estrutura compatÃ­vel com os fixtures do case e faixas ilustrativas calibradas por observaÃ§Ã£o pÃºblica; valores integralmente sintÃ©ticos",
+    "not_production_data": true,
     "endpoint": "/currencies",
-    "generated_at": "2026-11-27T22:11:42-03:00"
+    "generated_at": "2026-11-27T22:11:42-03:00",
+    "random_seed": 20261127,
+    "total_references": 5200,
+    "expected_valid_items": 5100,
+    "expected_final_rows": 5000
   },
   "response": [
     {

@@ -1,12 +1,16 @@
 {
   "_metadata": {
-    "data_type": "synthetic",
-    "purpose": "Demonstracao tecnica do pipeline ETL do case Mercado Livre",
-    "source_basis": "Estruturas de resposta exemplificadas na documentacao oficial do Mercado Livre",
+    "data_type": "synthetic_calibrated",
+    "purpose": "DemonstraÃ§Ã£o tÃ©cnica do pipeline ETL com volume ampliado e distribuiÃ§Ãµes nÃ£o uniformes",
+    "source_basis": "Estrutura compatÃ­vel com os fixtures do case e faixas ilustrativas calibradas por observaÃ§Ã£o pÃºblica; valores integralmente sintÃ©ticos",
     "not_production_data": true,
     "generated_at": "2026-11-27T22:11:42-03:00",
     "endpoint": "/currency_conversions/search",
-    "fixture_role": "Converter ARS para USD; taxa meramente ilustrativa"
+    "fixture_role": "Conversoes ilustrativas",
+    "random_seed": 20261127,
+    "total_references": 5200,
+    "expected_valid_items": 5100,
+    "expected_final_rows": 5000
   },
   "responses": [
     {
@@ -22,6 +26,22 @@
         "currency_quote": "USD",
         "rate": 0.001,
         "inv_rate": 1000,
+        "creation_date": "2026-11-27T12:00:00.000+00:00"
+      }
+    },
+    {
+      "request": {
+        "from": "USD",
+        "to": "ARS",
+        "headers": {
+          "x-format-new": "true"
+        }
+      },
+      "response": {
+        "currency_base": "USD",
+        "currency_quote": "ARS",
+        "rate": 1000,
+        "inv_rate": 0.001,
         "creation_date": "2026-11-27T12:00:00.000+00:00"
       }
     }

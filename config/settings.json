@@ -1,18 +1,20 @@
 {
   "source": {
-    "mode": "file",
+    "mode": "api",
+    "origin": "mock",
     "data_directory": "data"
   },
-  "api": {
-    "site_id": "MLA",
-    "timeout_seconds": 30,
-    "max_retries": 3,
-    "backoff_factor": 2,
-    "items_bulk_size": 20
-  },
+"api": {
+  "site_id": "MLA",
+  "timeout_seconds": 60,
+  "max_retries": 3,
+  "backoff_factor": 2,
+  "items_bulk_size": 20,
+  "mock_items_bulk_size": 100
+},
   "extraction": {
     "page_size": 50,
-    "max_records_per_product": 500,
+    "max_records_per_product": 2500,
     "only_new_products": true
   },
   "currency": {

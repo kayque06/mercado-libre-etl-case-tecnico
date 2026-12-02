@@ -1,36 +1,264 @@
 {
-  "purpose": "Evidência sanitizada das validações de acesso realizadas antes do uso dos dados sintéticos.",
+  "purpose": "Evidencia de las llamadas HTTP reales realizadas antes del ETL.",
+  "checked_at": "2026-12-02T05:50:53.493635+00:00",
   "credentials_included": false,
+  "access_token_available": false,
+  "source_mode": "api",
+  "source_origin": "mock",
   "endpoints": [
     {
-      "name": "currencies",
-      "path": "/currencies",
+      "name": "search",
+      "method": "GET",
+      "url": "https://mercado-libre-etl-mock-api.onrender.com/sites/MLA/search",
+      "parameters": {
+        "q": "Samsung Galaxy S24",
+        "condition": "new",
+        "limit": 1,
+        "offset": 0
+      },
+      "final_url": "https://mercado-libre-etl-mock-api.onrender.com/sites/MLA/search?q=Samsung+Galaxy+S24&condition=new&limit=1&offset=0",
       "status_code": 200,
-      "result": "success"
-    },
-    {
-      "name": "currency_conversion",
-      "path": "/currency_conversions/search",
-      "status_code": 401,
-      "result": "authentication_required"
+      "success": true,
+      "response_body": {
+        "site_id": "MLA",
+        "query": "Samsung Galaxy S24",
+        "condition": "new",
+        "paging": {
+          "total": 1820,
+          "limit": 1,
+          "offset": 0
+        },
+        "results": [
+          {
+            "id": "MLA-SYN-000001",
+            "title": "Samsung Galaxy S24 5G Dual SIM 128 GB 8 GB Violeta Cobalto",
+            "seller_id": 210003,
+            "condition": "new"
+          }
+        ]
+      },
+      "duration_seconds": 1.201,
+      "network_error": null
     },
     {
       "name": "products_search",
-      "path": "/products/search",
-      "status_code": 403,
-      "result": "access_denied"
-    },
-    {
-      "name": "search",
-      "path": "/sites/MLA/search",
-      "status_code": 403,
-      "result": "access_denied"
+      "method": "GET",
+      "url": "https://mercado-libre-etl-mock-api.onrender.com/products/search",
+      "parameters": {
+        "site_id": "MLA",
+        "q": "Samsung Galaxy S24",
+        "status": "active",
+        "limit": 1,
+        "offset": 0
+      },
+      "final_url": "https://mercado-libre-etl-mock-api.onrender.com/products/search?site_id=MLA&q=Samsung+Galaxy+S24&status=active&limit=1&offset=0",
+      "status_code": 200,
+      "success": true,
+      "response_body": {
+        "site_id": "MLA",
+        "keywords": "Samsung Galaxy S24",
+        "status": "active",
+        "paging": {
+          "total": 1,
+          "limit": 1,
+          "offset": 0
+        },
+        "results": [
+          {
+            "id": "MLA-CATALOG-S24-DEMO",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "status": "active",
+            "domain_id": "MLA-CELLPHONES",
+            "settings": {
+              "listing_strategy": "catalog_required"
+            },
+            "name": "Samsung Galaxy S24 256 GB 8 GB RAM demonstrativo",
+            "main_features": [],
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_id": "206",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_id": "DEMO-LINE",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_id": "DEMO-S24",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "Memoria interna",
+                "value_id": "DEMO-256 GB",
+                "value_name": "256 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "Memoria RAM",
+                "value_id": "DEMO-8 GB",
+                "value_name": "8 GB"
+              }
+            ],
+            "pictures": [],
+            "parent_id": null,
+            "children_ids": []
+          }
+        ]
+      },
+      "duration_seconds": 0.223,
+      "network_error": null
     },
     {
       "name": "items_bulk",
-      "path": "/items/bulk",
-      "status_code": 401,
-      "result": "authentication_required"
+      "method": "GET",
+      "url": "https://mercado-libre-etl-mock-api.onrender.com/items/bulk",
+      "parameters": {
+        "ids": "MLA-SYN-000001"
+      },
+      "final_url": "https://mercado-libre-etl-mock-api.onrender.com/items/bulk?ids=MLA-SYN-000001",
+      "status_code": 200,
+      "success": true,
+      "response_body": [
+        {
+          "id": "MLA-SYN-000001",
+          "status_code": 200,
+          "body": {
+            "id": "MLA-SYN-000001",
+            "site_id": "MLA",
+            "title": "Samsung Galaxy S24 5G Dual SIM 128 GB 8 GB Violeta Cobalto",
+            "seller_id": 210003,
+            "category_id": "MLA1055",
+            "catalog_product_id": "MLA-CATALOG-S24-DEMO",
+            "domain_id": "MLA-CELLPHONES",
+            "price": 1548000,
+            "base_price": 1548000,
+            "original_price": null,
+            "currency_id": "ARS",
+            "available_quantity": 20,
+            "sold_quantity": 92,
+            "sale_terms": [
+              {
+                "id": "WARRANTY_TYPE",
+                "name": "Tipo de garantia",
+                "value_id": null,
+                "value_name": "Garantia do vendedor"
+              },
+              {
+                "id": "WARRANTY_TIME",
+                "name": "Tempo de garantia",
+                "value_id": null,
+                "value_name": "6 meses"
+              }
+            ],
+            "condition": "new",
+            "buying_mode": "buy_it_now",
+            "listing_type_id": "gold_pro",
+            "permalink": "https://example.invalid/items/MLA-SYN-000001",
+            "shipping": {
+              "mode": "me2",
+              "local_pick_up": false,
+              "free_shipping": true,
+              "methods": [],
+              "tags": [],
+              "logistic_type": "fulfillment",
+              "store_pick_up": false
+            },
+            "warranty": "Garantia do vendedor: 6 meses",
+            "status": "active",
+            "date_created": "2026-04-29T00:00:00Z",
+            "last_updated": "2026-11-27T00:00:00Z",
+            "attributes": [
+              {
+                "id": "BRAND",
+                "name": "Marca",
+                "value_name": "Samsung"
+              },
+              {
+                "id": "LINE",
+                "name": "Linha",
+                "value_name": "Galaxy S"
+              },
+              {
+                "id": "MODEL",
+                "name": "Modelo",
+                "value_name": "Galaxy S24"
+              },
+              {
+                "id": "INTERNAL_MEMORY",
+                "name": "MemÃ³ria interna",
+                "value_name": "128 GB"
+              },
+              {
+                "id": "RAM_MEMORY",
+                "name": "MemÃ³ria RAM",
+                "value_name": "8 GB"
+              },
+              {
+                "id": "COLOR",
+                "name": "Cor",
+                "value_name": "Violeta Cobalto"
+              }
+            ]
+          }
+        }
+      ],
+      "duration_seconds": 0.971,
+      "network_error": null,
+      "diagnostic_item_id": "MLA-SYN-000001",
+      "diagnostic_item_source": "search_response"
+    },
+    {
+      "name": "currencies",
+      "method": "GET",
+      "url": "https://mercado-libre-etl-mock-api.onrender.com/currencies",
+      "parameters": {},
+      "final_url": "https://mercado-libre-etl-mock-api.onrender.com/currencies",
+      "status_code": 200,
+      "success": true,
+      "response_body": [
+        {
+          "id": "ARS",
+          "symbol": "$",
+          "description": "Peso argentino",
+          "decimal_places": 2
+        },
+        {
+          "id": "USD",
+          "symbol": "US$",
+          "description": "Dolar",
+          "decimal_places": 2
+        }
+      ],
+      "duration_seconds": 0.215,
+      "network_error": null
+    },
+    {
+      "name": "currency_conversion",
+      "method": "GET",
+      "url": "https://mercado-libre-etl-mock-api.onrender.com/currency_conversions/search",
+      "parameters": {
+        "from": "ARS",
+        "to": "USD"
+      },
+      "final_url": "https://mercado-libre-etl-mock-api.onrender.com/currency_conversions/search?from=ARS&to=USD",
+      "status_code": 200,
+      "success": true,
+      "response_body": {
+        "currency_base": "ARS",
+        "currency_quote": "USD",
+        "rate": 0.001,
+        "inv_rate": 1000,
+        "creation_date": "2026-11-27T12:00:00.000+00:00"
+      },
+      "duration_seconds": 0.217,
+      "network_error": null
     }
   ]
 }

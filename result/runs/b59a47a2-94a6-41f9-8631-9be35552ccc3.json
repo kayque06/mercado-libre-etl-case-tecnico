@@ -1,0 +1,12 @@
+{
+  "job_run_id": "b59a47a2-94a6-41f9-8631-9be35552ccc3",
+  "job_run": "2026-12-02 05:52:25",
+  "dt_carga": "2026-12-02 05:52:26",
+  "row_count": 5000,
+  "history_row_count": 5000,
+  "source_origin": "mock",
+  "is_synthetic": true,
+  "latest_file": "result\\latest\\tb_publicaciones_mercado_libre.csv",
+  "snapshot_file": "result\\snapshots\\tb_publicaciones_mercado_libre_20261202T055225Z_b59a47a294a6.csv",
+  "history_file": "result\\history\\tb_publicaciones_mercado_libre.csv"
+}

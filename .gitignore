@@ -285,3 +285,9 @@ env/
 *.temp
 PROJECT_REVIEW.txt
 backup_*/
+# Resultados gerados pelo ETL
+result/latest/
+result/snapshots/
+result/history/
+result/runs/
+result/tb_publicaciones_mercado_libre.csv
