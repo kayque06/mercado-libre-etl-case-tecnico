@@ -1,5 +1,7 @@
 # Guia de Funcionalidades — Dashboard Publicaciones
 
+link Dashboard: https://kayque06.github.io/mercado-libre-etl-case-tecnico/dashboard.html
+
 ## Finalidade
 
 O **Dashboard Publicaciones** apresenta os principais resultados do pipeline ETL de publicações Samsung Galaxy. O painel permite analisar modelos, vendedores, preços, garantias e modalidades de envio por meio de indicadores, gráficos e filtros interativos.
